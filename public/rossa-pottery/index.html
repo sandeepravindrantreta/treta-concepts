@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rossa Pottery (prototype concept)</title>
+<meta name="description" content="Prototype concept for Rossa Pottery. Not the official website.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#fbf9f5;--ink:#1d2733;--head:#1d2733;--mute:#5c6672;--accent:#2b5f8f;--accent-d:#214b72;--soft:#f0ece4;--line:rgba(29,39,51,.12);--line2:rgba(29,39,51,.26);--dark:#1a2e44;--dark-ink:#e4ecf5;--dark-mute:#c2d0df;--display:Newsreader,Georgia,serif;--dw:500;--body:Karla,system-ui,sans-serif;--brand-font:600 21px Newsreader,Georgia,serif;--fact-font:600 30px Newsreader,Georgia,serif;--logo-h:54px;--hdr:rgba(251,249,245,.94);--foot:#13202f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw,500);letter-spacing:var(--dls,-.01em);line-height:1.08;margin:0;color:var(--head,var(--ink))}
+h1{font-size:clamp(40px,5.6vw,76px)}h2{font-size:clamp(30px,3.6vw,48px)}h3{font-size:21px;line-height:1.25}
+p{margin:0}.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{display:block;font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.lead{font-size:19px;color:var(--mute);max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:var(--r-btn,4px);background:var(--accent);color:var(--on-accent,#fff);font:600 15px var(--body);text-decoration:none;border:1.5px solid var(--accent);transition:background .2s,color .2s}
+.btn:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line2)}.btn.line:hover{border-color:var(--ink)}
+.on-dark .btn.line{color:#fff;border-color:rgba(255,255,255,.55)}.on-dark .btn.line:hover{border-color:#fff}
+/* prototype notice */
+.proto{background:#141414;color:#d9d9d9;font:500 13px/1.45 var(--body);padding:9px 0;text-align:center}
+.proto .wrap{padding:0 20px}.proto b{color:#fff}
+.badge{position:fixed;left:14px;bottom:14px;z-index:60;background:#141414;color:#fff;font:600 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:3px;opacity:.88;pointer-events:none}
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:var(--hdr,rgba(255,255,255,.94));backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--head,var(--ink))}
+.brand img{height:var(--logo-h,44px);width:auto}.brand span{font:var(--brand-font);letter-spacing:var(--brand-ls,0)}
+#links{display:flex;align-items:center;gap:30px}
+#links a{text-decoration:none;font:500 15px var(--body);color:var(--ink)}#links a:hover{color:var(--accent)}
+#links a.btn{color:var(--on-accent,#fff);min-height:44px;padding:0 20px}
+#menu{display:none;width:46px;height:46px;border:1px solid var(--line2);background:transparent;border-radius:4px;color:var(--ink);cursor:pointer}
+/* hero variants */
+.hero{position:relative}
+.hero-full{min-height:min(86vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero-full .bg{position:absolute;inset:0;overflow:hidden}
+.hero-full .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.loaded .hero-full .bg img{transform:none}
+.hero-full .bg:after{content:"";position:absolute;inset:0;background:var(--shade,linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.72) 100%))}
+.hero-full .wrap{position:relative;padding-top:120px;padding-bottom:72px;width:100%}
+.hero-full h1{color:#fff;max-width:15ch}.hero-full .lead{color:rgba(255,255,255,.88);margin-top:22px}
+.hero-full .eyebrow{color:var(--hero-eyebrow,#fff)}
+.hero-split{padding:72px 0 88px}
+.hero-split .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px;align-items:center}
+.hero-split .lead{margin-top:22px}
+.hero-split figure{margin:0;position:relative;border-radius:var(--r-img,6px);overflow:hidden;aspect-ratio:var(--hero-ar,4/5);background:var(--soft)}
+.hero-split figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.loaded .hero-split figure img{transform:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.hero-full .hero-meta{border-color:rgba(255,255,255,.28);color:rgba(255,255,255,.85)}
+.hero-meta b{color:var(--head,var(--ink));font-weight:600}.hero-full .hero-meta b{color:#fff}
+/* sections */
+section.s{padding:112px 0}section.s.tight{padding:80px 0}
+.s.alt{background:var(--soft)}.s.dark{background:var(--dark);color:var(--dark-ink)}
+.s.dark h2,.s.dark h3{color:#fff}.s.dark .lead,.s.dark p.mute{color:var(--dark-mute)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:48px}
+.head .lead{margin-top:14px}
+.mute{color:var(--mute)}
+/* facts row */
+.facts{display:grid;grid-template-columns:repeat(var(--fcols,3),minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.facts div{padding:30px 28px 6px 0}.facts div+div{padding-left:28px;border-left:1px solid var(--line)}
+.facts strong{display:block;font:var(--fact-font);color:var(--accent);margin-bottom:6px}
+.facts span{color:var(--mute);font-size:15.5px}
+/* products */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.chips button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 14.5px var(--body);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(var(--gcols,4),minmax(0,1fr));gap:34px 24px}
+.card{text-decoration:none;color:inherit;display:block}
+.card .ph{aspect-ratio:var(--card-ar,4/5);border-radius:var(--r-img,6px);overflow:hidden;background:var(--soft);margin-bottom:16px}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.035)}
+.card h3{font:600 16.5px/1.35 var(--body);color:var(--ink);letter-spacing:0}
+.card .price{margin-top:5px;font-size:15px;color:var(--mute)}.card .tag{display:inline-block;margin-top:8px;font-size:13px;color:var(--accent)}
+.card[hidden]{display:none}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.story figure{margin:0;border-radius:var(--r-img,6px);overflow:hidden;aspect-ratio:var(--story-ar,4/5)}
+.story figure img{width:100%;height:100%;object-fit:cover}
+.story p+p{margin-top:16px}.story .lead{margin:18px 0 22px}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:10px}
+.timeline{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.timeline b{font:var(--fact-font);font-size:20px;color:var(--accent)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.duo figure{margin:0;border-radius:var(--r-img,6px);overflow:hidden;aspect-ratio:4/3}.duo img{width:100%;height:100%;object-fit:cover}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.trio.quad{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{border-top:2px solid var(--accent);padding-top:22px}.tile h3{margin-bottom:10px}.tile p{color:var(--mute)}
+.s.dark .tile p{color:var(--dark-mute)}
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.visit h3{font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.visit p,.visit li{font-size:16.5px}.visit ul{list-style:none;padding:0;margin:0}.visit li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.visit a{overflow-wrap:anywhere}
+.s.dark .visit li{border-color:rgba(255,255,255,.14)}
+/* form */
+.formwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+form.req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card,#fff);padding:32px;border-radius:var(--r-img,6px);border:1px solid var(--line)}
+form.req label{display:grid;gap:7px;font:500 14px var(--body);color:var(--ink)}
+form.req .full{grid-column:1/-1}
+form.req input,form.req select,form.req textarea{font:400 16px var(--body);min-height:46px;padding:10px 12px;border:1px solid var(--line2);border-radius:4px;background:#fff;color:#1b1b1b;width:100%}
+form.req textarea{min-height:96px;resize:vertical}
+form.req button{grid-column:1/-1}
+[data-form-msg]{grid-column:1/-1;font-size:14.5px;color:var(--accent);min-height:20px}
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}.faq summary{cursor:pointer;font:600 17px var(--body);list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--accent);font-size:22px;line-height:1}.faq details[open] summary:after{content:"\2013"}
+.faq p{margin-top:10px;color:var(--mute)}
+/* footer */
+footer.site{background:var(--foot,#141414);color:#c9c9c9;padding:72px 0 40px;font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer.site h4{margin:0 0 14px;color:#fff;font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase}
+footer.site a{color:#c9c9c9;text-decoration:none;display:block;padding:4px 0;overflow-wrap:anywhere}footer.site a:hover{color:#fff}
+footer.site .fname{font:var(--brand-font);color:#fff;font-size:22px;margin-bottom:12px}
+footer.site .legal{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px;color:#a3a3a3}
+/* motion */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-full .bg img,.hero-split figure img{transform:none!important;transition:none}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:1020px){.grid{--gcols:3}.story,.formwrap{grid-template-columns:minmax(0,1fr);gap:40px}.hero-split .wrap{grid-template-columns:minmax(0,1fr);gap:40px}footer.site .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.trio.quad{grid-template-columns:repeat(2,minmax(0,1fr))}#menu{display:inline-flex;align-items:center;justify-content:center}#links{display:none;position:absolute;left:0;right:0;top:76px;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 28px 24px;border-bottom:1px solid var(--line)}
+#links.open{display:flex}#links a{padding:14px 0;border-bottom:1px solid var(--line);min-height:44px}#links a.btn{margin-top:14px;border-bottom:0}
+.visit,.trio{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts div,.facts div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}
+section.s{padding:76px 0}.head{flex-direction:column;align-items:flex-start}.hero-split{padding:40px 0 64px}}
+@media(max-width:600px){.wrap{padding:0 20px}.grid{--gcols:2;gap:26px 14px}.duo{grid-template-columns:minmax(0,1fr)}form.req{grid-template-columns:minmax(0,1fr);padding:22px}footer.site .cols{grid-template-columns:minmax(0,1fr)}
+.hero-full{min-height:78vh}.hero-full .wrap{padding-bottom:48px}.lead{font-size:17.5px}.badge{left:10px;bottom:10px}.brand span{font-size:18px!important}}
+</style>
+</head>
+<body>
+<div class="proto"><div class="wrap"><b>Prototype concept.</b> Not the official Rossa Pottery website. Unofficial redesign by Dhruva Sandeep, Treta Partners, built from public information on rossapottery.ie. Demo only.</div></div>
+<header class="site"><div class="wrap"><a class="brand" href="#top" aria-label="Rossa Pottery home"><img src="https://cdn.prod.website-files.com/5f7210da54ebef01ebfca916/5f7349ab9adf7a00423e3ed8_rossa-pottery-logo-bigger-blue-p-500.png" alt="" aria-hidden="true"></a><button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><nav id="links" aria-label="Main"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#visit">Visit</a><a class="btn" href="#shop">Shop now</a></nav></div></header>
+<main id="top">
+
+<section class="hero hero-split"><div class="wrap">
+<div class="rv"><span class="eyebrow">Cashel, Co. Tipperary · Since 1962</span>
+<h1>Ireland's oldest handmade pottery.</h1>
+<p class="lead">Every piece is thrown by hand on the wheel and finished in Ned Walsh's original glazes. No machines, no moulds.</p>
+<div class="cta"><a class="btn" href="#shop">Shop the pottery</a><a class="btn line" href="#visit">Visit us in Cashel</a></div>
+<div class="hero-meta"><span><b>Dishwasher safe</b></span><span><b>Oven safe</b> for warming</span><span>Shipped in Ireland and abroad</span></div></div>
+<figure class="rv"><img src="https://cdn.prod.website-files.com/5f7210da54ebef01ebfca916/5f722144291d030da3f15dd1_making-pottery-003.jpg" alt="Hands shaping clay on the potter&#x27;s wheel" fetchpriority="high" decoding="async"></figure></div></section>
+
+<section class="s alt" id="shop"><div class="wrap">
+<div class="head"><div><span class="eyebrow">The shop</span><h2>Made to be used every day.</h2><p class="lead">Mugs, jugs, bowls, plates and vases in Rossa's blue and earth glazes.</p></div></div>
+<div class="chips" id="chips" role="group" aria-label="Filter"><button type="button" data-cat="all" aria-pressed="true">All</button><button type="button" data-cat="mugs" aria-pressed="false">Mugs</button><button type="button" data-cat="jugs" aria-pressed="false">Jugs</button><button type="button" data-cat="bowls" aria-pressed="false">Bowls</button><button type="button" data-cat="plates" aria-pressed="false">Plates</button><button type="button" data-cat="vases" aria-pressed="false">Vases</button></div><div class="grid" data-grid style="--gcols:4;--card-ar:4/5"><article class="card rv" data-cat="mugs"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f72355691ac909b9adda297_round-mug-001-p-500.jpeg" alt="Round Mug" loading="lazy" decoding="async"></div><h3>Round Mug</h3><p class="price">€26.00</p></article><article class="card rv" data-cat="mugs"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f72332b4165e2938aed6178_straight-mug-001-p-500.jpeg" alt="Straight Mug" loading="lazy" decoding="async"></div><h3>Straight Mug</h3><p class="price">€26.00</p></article><article class="card rv" data-cat="mugs"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f72275da4e4f5c5e3b1e20b_beer-mug-001-p-500.jpeg" alt="Beer Mug" loading="lazy" decoding="async"></div><h3>Beer Mug</h3><p class="price">€34.00</p></article><article class="card rv" data-cat="jugs"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d19991399aa11e8a3c5b_small-jug-p-500.jpeg" alt="Small Jug" loading="lazy" decoding="async"></div><h3>Small Jug</h3><p class="price">€28.00</p></article><article class="card rv" data-cat="jugs"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d55d3b28e561bbe2c1e4_medium-jug-p-500.jpeg" alt="Medium Jug" loading="lazy" decoding="async"></div><h3>Medium Jug</h3><p class="price">€56.00</p></article><article class="card rv" data-cat="jugs"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d54d99bcb770042cc35c_large-jug22-p-500.jpeg" alt="Large Jug" loading="lazy" decoding="async"></div><h3>Large Jug</h3><p class="price">€69.00</p></article><article class="card rv" data-cat="jugs"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d1b8b8876303fd7dfc08_medium-pitcher-p-500.jpeg" alt="Medium Pitcher Jug" loading="lazy" decoding="async"></div><h3>Medium Pitcher Jug</h3><p class="price">€54.00</p></article><article class="card rv" data-cat="jugs"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d1d17f7b0c3c9b4793d9_large-pitcher-jug-p-500.jpeg" alt="Large Pitcher Jug" loading="lazy" decoding="async"></div><h3>Large Pitcher Jug</h3><p class="price">€69.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d16a7d31c92749416eaf_sugar-bowl-p-500.jpeg" alt="Sugar Bowl" loading="lazy" decoding="async"></div><h3>Sugar Bowl</h3><p class="price">€28.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73cf85b0cb1561b870c543_small-serving-bowl-p-500.jpeg" alt="Small Serving Bowl" loading="lazy" decoding="async"></div><h3>Small Serving Bowl</h3><p class="price">€39.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73cf430d157c54cff62728_medium-serving-bowl-p-500.jpeg" alt="Medium Serving Bowl" loading="lazy" decoding="async"></div><h3>Medium Serving Bowl</h3><p class="price">€43.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73ce97c61b86c416ee57cb_large-serving-bowl-p-500.jpeg" alt="Large Serving Bowl" loading="lazy" decoding="async"></div><h3>Large Serving Bowl</h3><p class="price">€69.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73ce350d157c8466f62149_large-bowl-p-500.jpeg" alt="Large Bowl" loading="lazy" decoding="async"></div><h3>Large Bowl</h3><p class="price">€99.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73cb334937c8c146e54b1a_ovel-bowl-p-500.jpeg" alt="Oval Bowl" loading="lazy" decoding="async"></div><h3>Oval Bowl</h3><p class="price">€69.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73cb06a9b8210fb85281c2_small-flutted-bowl-p-500.jpeg" alt="Small Fluted Bowl" loading="lazy" decoding="async"></div><h3>Small Fluted Bowl</h3><p class="price">€40.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73c94f91399ac6568a275c_medium-flutted-bowl-p-500.jpeg" alt="Medium Fluted Bowl" loading="lazy" decoding="async"></div><h3>Medium Fluted Bowl</h3><p class="price">€69.00</p></article><article class="card rv" data-cat="bowls"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73cf960157fada06136e6b_medium-pinched-bowl-p-500.jpeg" alt="Medium Pinched Bowl" loading="lazy" decoding="async"></div><h3>Medium Pinched Bowl</h3><p class="price">€69.00</p></article><article class="card rv" data-cat="plates"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d15966e83013e71b4e4f_square-biscuit-plate-p-500.jpeg" alt="Square Biscuit Plate" loading="lazy" decoding="async"></div><h3>Square Biscuit Plate</h3><p class="price">€42.00</p></article><article class="card rv" data-cat="plates"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73ca89f131047a1e5265fe_large-plate-p-500.jpeg" alt="Large Plate" loading="lazy" decoding="async"></div><h3>Large Plate</h3><p class="price">€90.00</p></article><article class="card rv" data-cat="plates"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73cfad91399aae548a3b2e_medium-celtic-platter-p-500.jpeg" alt="Mini Celtic Platter" loading="lazy" decoding="async"></div><h3>Mini Celtic Platter</h3><p class="price">€69.00</p><span class="tag">Sold out</span></article><article class="card rv" data-cat="vases"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d2f6ecfbb83221794abd_lilly-vase-p-800.jpeg" alt="Lily Vase" loading="lazy" decoding="async"></div><h3>Lily Vase</h3><p class="price">€92.00</p></article><article class="card rv" data-cat="vases"><div class="ph"><img src="https://cdn.prod.website-files.com/5f7210db57a274d473139c9d/5f73d57af13104d475527a01_large-rose-vase-p-800.jpeg" alt="Large Rose Vase" loading="lazy" decoding="async"></div><h3>Large Rose Vase</h3><p class="price">€54.00</p></article></div>
+</div></section>
+
+<section class="s" id="story"><div class="wrap story">
+<figure class="rv"><img src="https://cdn.prod.website-files.com/5f7210da54ebef01ebfca916/5f7360af36fc0bc32e80953d_rossa-pottery-shop-p-800.jpeg" alt="Alan and Sarah Walsh outside the Rossa Pottery shop on Main Street, Cashel" loading="lazy" decoding="async"><figcaption>Alan and Sarah Walsh at the shop on Main Street.</figcaption></figure>
+<div class="rv"><span class="eyebrow">Our story</span><h2>From a stable yard to the world.</h2>
+<p class="lead">Ned Walsh worked as a wages clerk at Pinewood Studios in London until the set designers told him to go to art college.</p>
+<ol class="timeline"><li><b>1950s</b><span>Ned studies pottery and sculpture and creates the secret formula for Rossa&#x27;s glazes.</span></li><li><b>1962</b><span>He opens Rossa Pottery in a stable yard behind a pub on Main Street, Cashel, and exports all over the world.</span></li><li><b>Later</b><span>Alan joins his father and together they create Rossa&#x27;s blue range.</span></li><li><b>1997</b><span>Sarah joins. The three perfect the range made today, from Ned&#x27;s original glaze notebook.</span></li></ol>
+</div></div></section>
+
+<section class="s tight alt"><div class="wrap"><div class="duo">
+<figure class="rv"><img src="https://cdn.prod.website-files.com/5f7210da54ebef01ebfca916/5f72557f420100244fe2cd91_mugs-002.jpg" alt="Rossa mugs and jug on a table" loading="lazy" decoding="async"></figure>
+<figure class="rv"><img src="https://cdn.prod.website-files.com/5f7210da54ebef01ebfca916/5f7334b04b7bce0344effb02_making-pottery-002.jpg" alt="Pottery drying on shelves in the workshop" loading="lazy" decoding="async"></figure></div></div></section>
+
+<section class="s dark" id="visit"><div class="wrap">
+<div class="head"><div><span class="eyebrow" style="color:#9cc3e6">Visit</span><h2>Under the Rock of Cashel.</h2><p class="lead">Call into the shop and workshop on Main Street.</p></div></div>
+<div class="visit"><div class="rv"><h3>Address</h3><p>Rossa Pottery<br>77 Main Street, Cashel<br>Co. Tipperary E25 TV79, Ireland</p></div><div class="rv"><h3>Phone</h3><p>Workshop and shop<br><a href="#visit">+353 (0)62 65899</a></p></div><div class="rv"><h3>Email</h3><p><a href="#visit">sarah@rossapottery.ie</a></p></div></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><div class="cols"><div><div class="fname">Rossa Pottery</div><p>Handmade pottery from Cashel, Co. Tipperary, since 1962.</p></div><div><h4>Shop</h4><a href="#shop">Mugs</a><a href="#shop">Jugs</a><a href="#shop">Bowls</a><a href="#shop">Vases</a></div><div><h4>About</h4><a href="#story">Our story</a><a href="#visit">Visit</a></div><div><h4>Contact</h4><a href="#visit">+353 (0)62 65899</a><a href="#visit">sarah@rossapottery.ie</a></div></div>
+<div class="legal"><span>Prototype by Dhruva Sandeep, Treta Partners. Not affiliated with Rossa Pottery.</span><span>Photos from rossapottery.ie.</span></div></div></footer>
+<div class="badge" aria-hidden="true">Prototype</div>
+<script>
+(function(){
+const d=document;d.documentElement.classList.add('js');
+requestAnimationFrame(()=>d.body.classList.add('loaded'));
+const m=d.getElementById('menu'),l=d.getElementById('links');
+if(m){m.addEventListener('click',()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o)});l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{l.classList.remove('open');m.setAttribute('aria-expanded','false')}))}
+const rv=[...d.querySelectorAll('.rv')];
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});rv.forEach(x=>io.observe(x));setTimeout(()=>rv.forEach(x=>x.classList.add('in')),2500)}else rv.forEach(x=>x.classList.add('in'));
+const chips=d.getElementById('chips');
+if(chips){const cards=[...d.querySelectorAll('[data-grid] .card')];chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.cat;cards.forEach(k=>k.hidden=!(c==='all'||k.dataset.cat===c))})}
+d.querySelectorAll('form.req').forEach(f=>f.addEventListener('submit',ev=>{ev.preventDefault();f.querySelector('[data-form-msg]').textContent="Prototype: this form doesn't send anything."}));
+})();
+</script>
+</body>
+</html>

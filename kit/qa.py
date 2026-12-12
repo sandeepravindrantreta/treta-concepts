@@ -49,7 +49,7 @@ problems = 0
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     for name in names:
-        url = f"file:///home/claude/prototypes/{name}/index.html"
+        url = f"file:///home/claude/treta-concepts/public/{name}/index.html"
         print(f"\n=== {name} ===")
         for scheme in ["light", "dark"]:
             for w in WIDTHS if scheme == "light" else [390, 1280]:
@@ -101,8 +101,8 @@ with sync_playwright() as p:
             r.gridStart = grid.children.length;
             const chips = [...document.querySelectorAll('#chips button')];
             r.chipCounts = [];
-            for (const c of chips) { c.click(); await sleep(20); r.chipCounts.push(grid.children.length); }
-            chips[0].click(); await sleep(20);
+            for (const c of chips) { c.click(); await sleep(20); r.chipCounts.push(grid.querySelectorAll('.card:not([hidden])').length); }
+            if (chips.length) { chips[0].click(); await sleep(20); }
             const q = document.querySelector('#q');
             if (q) { q.value = 'zzzz'; q.dispatchEvent(new Event('input')); await sleep(20);
               r.emptyShows = getComputedStyle(document.querySelector('#empty')).display !== 'none' && grid.children.length === 0;
