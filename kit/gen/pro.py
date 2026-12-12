@@ -150,6 +150,9 @@ def img(src, alt, eager=False, w=None, h=None):
     return f'<img src="{e(src)}" alt="{e(alt)}"{dims} {load} decoding="async">'
 
 def page(c):
+    import re
+    b = c['body']; i = b.find('</section>')
+    c['body'] = b[:i].replace(' class="rv"', '').replace('class="rv" ', '') + b[i:]
     t = c["theme"]
     theme = ":root{" + ";".join(f"--{k}:{v}" for k, v in t.items()) + "}"
     links = "".join(f'<a href="#{h}">{e(n)}</a>' for n, h in c["nav"]) + f'<a class="btn" href="#{c["cta"][1]}">{e(c["cta"][0])}</a>'

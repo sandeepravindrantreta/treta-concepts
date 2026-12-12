@@ -138,7 +138,7 @@ def walkley():
 <p class="lead">Leather uppers on wooden soles, made in our shop near Hebden Bridge. Call in, watch your clogs being made and talk to the clog makers.</p>
 <div class="cta"><a class="btn" href="#styles">See the styles</a><a class="btn line" href="#visit">Visit the shop</a></div>
 <div class="hero-meta"><span><b>Tue to Sat</b> open from 10 am</span><span><b>01422 885757</b></span></div></div>
-<figure class="rv" style="--hero-ar:592/680">{img(W+'43937@2x.jpg','Shelves of colourful handmade clogs in the Walkley shop',True)}</figure></div></section>
+<figure class="rv crop" style="--hero-ar:592/680">{img(W+'43937@2x.jpg','Shelves of colourful handmade clogs in the Walkley shop',True)}</figure></div></section>
 
 <section class="s tight"><div class="wrap">{facts([("Any size","Every clog can be made to your size"),("Five leathers","Black, red, blue, pink and orange"),("EN345","Safety clogs tested to the standard")])}</div></section>
 
@@ -167,7 +167,7 @@ def walkley():
         fonts=GF+"Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap",
         theme={"bg":"#faf7f1","ink":"#1b2340","head":"#1b2340","mute":"#555c74","accent":"#b32626","accent-d":"#922020","soft":"#efe9dc","line":"rgba(27,35,64,.12)","line2":"rgba(27,35,64,.26)","dark":"#1b2a63","dark-ink":"#e6e9f5","dark-mute":"#cfd5ea",
                "display":"Archivo,system-ui,sans-serif","dw":"800","dls":"-.02em","body":'"Source Sans 3",system-ui,sans-serif',"brand-font":"800 20px Archivo,sans-serif","brand-ls":".08em","fact-font":"800 28px Archivo,sans-serif","hdr":"rgba(250,247,241,.94)","foot":"#141c3a"},
-        css=".brand span{text-transform:uppercase}",
+        css=".brand span{text-transform:uppercase}.hero-split figure.crop img,.loaded .hero-split figure.crop img{transform:scale(1.2)}",
         nav=[("Styles","styles"),("The makers","makers"),("Visit","visit")], cta=("Order a pair","order"), body=body,
         footer=dict(about="Traditional hand-made clogs from Mytholmroyd, near Hebden Bridge.",
             cols=[("Clogs",[flink("All styles","#styles"),flink("Order a pair","#order")]),("Visit",[flink("Opening times","#visit"),flink("Finding us","#visit")]),("Contact",[flink("01422 885757","#visit"),flink("walkclogs@aol.com","#visit")])],
@@ -219,7 +219,7 @@ def ahinsa():
     return dict(name="Ahinsa Tea", legal="Nilmini Estates (Pvt) Ltd or Ahinsa Tea", domain="ahinsatea.com", logo=H+"2021/04/ahinsa-tea-logo.jpg", brand_text="Ahinsa Tea",
         fonts=GF+"Lora:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap",
         theme={"bg":"#f7f6f0","ink":"#1f2a1c","head":"#1f2a1c","mute":"#5d6a57","accent":"#3d6b2f","accent-d":"#2f5524","soft":"#ecefe2","line":"rgba(31,42,28,.12)","line2":"rgba(31,42,28,.26)","dark":"#1f2f1b","dark-ink":"#e7eee0","dark-mute":"#c3d1b9",
-               "display":"Lora,Georgia,serif","dw":"600","body":'"Nunito Sans",system-ui,sans-serif',"brand-font":"600 21px Lora,Georgia,serif","fact-font":"600 30px Lora,Georgia,serif","logo-h":"46px","hdr":"rgba(247,246,240,.94)","foot":"#172314","hero-eyebrow":"#d9ecc4"},
+               "display":"Lora,Georgia,serif","dw":"600","body":'"Nunito Sans",system-ui,sans-serif',"brand-font":"600 21px Lora,Georgia,serif","fact-font":"600 30px Lora,Georgia,serif","logo-h":"46px","hdr":"rgba(247,246,240,.94)","foot":"#172314","hero-eyebrow":"#d9ecc4","shade":"linear-gradient(90deg,rgba(12,22,10,.82) 0%,rgba(12,22,10,.55) 42%,rgba(12,22,10,.12) 75%),linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)"},
         nav=[("Our teas","teas"),("The estate","estate"),("Contact","contact")], cta=("Buyer enquiries","buyers"), body=body,
         footer=dict(about="Certified organic Ceylon tea from Nilmini Estates, Ihala Millawa, Morawaka, Sri Lanka.",
             cols=[("Teas",[flink("Ahinsa Organic","#teas"),flink("Millawa","#teas"),flink("Shanaka","#teas")]),("Estate",[flink("Our estate","#estate"),flink("Buyer enquiries","#buyers")]),("Contact",[flink("sales@ahinsatea.com","#contact"),flink("+94 72 825 1384","#contact")])],
