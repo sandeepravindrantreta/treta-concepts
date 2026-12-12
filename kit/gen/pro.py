@@ -67,6 +67,7 @@ section.s{padding:112px 0}section.s.tight{padding:80px 0}
 .chips button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 14.5px var(--body);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(var(--gcols,4),minmax(0,1fr));gap:34px 24px}
+.grid.g4{--gcols:4}.grid.g3{--gcols:3}.grid.g2{--gcols:2}
 .card{text-decoration:none;color:inherit;display:block}
 .card .ph{aspect-ratio:var(--card-ar,4/5);border-radius:var(--r-img,6px);overflow:hidden;background:var(--soft);margin-bottom:16px}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -121,12 +122,12 @@ footer.site .legal{margin-top:56px;padding-top:24px;border-top:1px solid rgba(25
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-full .bg img,.hero-split figure img{transform:none!important;transition:none}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
-@media(max-width:1020px){.grid{--gcols:3}.story,.formwrap{grid-template-columns:minmax(0,1fr);gap:40px}.hero-split .wrap{grid-template-columns:minmax(0,1fr);gap:40px}footer.site .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:1020px){.grid.g4{--gcols:3}.story,.formwrap{grid-template-columns:minmax(0,1fr);gap:40px}.hero-split .wrap{grid-template-columns:minmax(0,1fr);gap:40px}footer.site .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.trio.quad{grid-template-columns:repeat(2,minmax(0,1fr))}#menu{display:inline-flex;align-items:center;justify-content:center}#links{display:none;position:absolute;left:0;right:0;top:76px;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 28px 24px;border-bottom:1px solid var(--line)}
 #links.open{display:flex}#links a{padding:14px 0;border-bottom:1px solid var(--line);min-height:44px}#links a.btn{margin-top:14px;border-bottom:0}
 .visit,.trio{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts div,.facts div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}
 section.s{padding:76px 0}.head{flex-direction:column;align-items:flex-start}.hero-split{padding:40px 0 64px}}
-@media(max-width:600px){.wrap{padding:0 20px}.grid{--gcols:2;gap:26px 14px}.duo{grid-template-columns:minmax(0,1fr)}form.req{grid-template-columns:minmax(0,1fr);padding:22px}footer.site .cols{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.wrap{padding:0 20px}.grid.g4,.grid.g3{--gcols:2}.grid{gap:26px 14px}.duo{grid-template-columns:minmax(0,1fr)}form.req{grid-template-columns:minmax(0,1fr);padding:22px}footer.site .cols{grid-template-columns:minmax(0,1fr)}
 .hero-full{min-height:78vh}.hero-full .wrap{padding-bottom:48px}.lead{font-size:17.5px}.badge{left:10px;bottom:10px}.brand span{font-size:18px!important}}
 """
 
@@ -152,7 +153,7 @@ def img(src, alt, eager=False, w=None, h=None):
 def page(c):
     import re
     b = c['body']; i = b.find('</section>')
-    c['body'] = b[:i].replace(' class="rv"', '').replace('class="rv" ', '') + b[i:]
+    c['body'] = b[:i].replace(' class="rv"', '').replace('class="rv" ', '').replace('"rv crop"', '"crop"') + b[i:]
     t = c["theme"]
     theme = ":root{" + ";".join(f"--{k}:{v}" for k, v in t.items()) + "}"
     links = "".join(f'<a href="#{h}">{e(n)}</a>' for n, h in c["nav"]) + f'<a class="btn" href="#{c["cta"][1]}">{e(c["cta"][0])}</a>'
@@ -197,7 +198,7 @@ def product_grid(items, cats=None, cols=4, ar="4/5"):
         + (f'<p class="price">{e(it["price"])}</p>' if it.get("price") else "")
         + (f'<span class="tag">{e(it["tag"])}</span>' if it.get("tag") else "") + "</article>"
         for it in items)
-    return f'{chips}<div class="grid" data-grid style="--gcols:{cols};--card-ar:{ar}">{cards}</div>'
+    return f'{chips}<div class="grid g{cols}" data-grid style="--card-ar:{ar}">{cards}</div>'
 
 def facts(rows, cols=3):
     return f'<div class="facts rv" style="--fcols:{cols}">' + "".join(f'<div><strong>{e(a)}</strong><span>{e(b)}</span></div>' for a, b in rows) + "</div>"

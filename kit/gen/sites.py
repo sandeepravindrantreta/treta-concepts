@@ -187,7 +187,7 @@ def ahinsa():
 
 <section class="s" id="teas"><div class="wrap">
 <div class="head"><div><span class="eyebrow">Our teas</span><h2>Three lines from one estate.</h2><p class="lead">Black, green, white and herbal teas, made to buyers' requirements.</p></div></div>
-<div class="grid" style="--gcols:3;--card-ar:4/3">
+<div class="grid g3" style="--card-ar:4/3">
 <article class="card rv"><div class="ph">{img(H+'2021/04/freshness.jpg','A cup of Ahinsa black tea')}</div><h3>Ahinsa Organic Tea</h3><p class="price">Fully certified organic, to NOP/USDA, EU and JAS standards through Control Union.</p></article>
 <article class="card rv"><div class="ph">{img(H+'2021/04/farming.jpg','Tea pluckers working in the field')}</div><h3>Millawa Tea</h3><p class="price">Leaf from about 100 neighbouring farmers converting to organic, processed and sold with our support.</p></article>
 <article class="card rv"><div class="ph">{img('img/leaves.jpg','Close-up of fresh tea leaves')}</div><h3>Shanaka Tea</h3><p class="price">The estate's conventional, non-organic line.</p></article></div>
@@ -337,7 +337,7 @@ def suffolk():
 
 <section class="s alt" id="cheeses"><div class="wrap">
 <div class="head"><div><span class="eyebrow">Our cheeses</span><h2>Four cheeses, one herd.</h2><p class="lead">Pasteurised on the farm and made by hand, to recipes tried and tested over many years.</p></div></div>
-<div class="grid" style="--gcols:4;--card-ar:3/4">
+<div class="grid g4" style="--card-ar:3/4">
 <article class="card rv"><div class="ph">{img(S+'2019/06/suffolkblue_600x-1.jpg','A wedge of Suffolk Blue')}</div><h3>Suffolk Blue</h3><p class="price">Creamy and lightly blue-veined. The veining is seasonal; the depth of flavour stays.</p></article>
 <article class="card rv"><div class="ph">{img(S+'2019/06/Slate-Products35_69e8fb3b-cba2-46bc-8094-1f34435bbd0e_600x.jpg','Suffolk farmhouse cheese on slate')}</div><h3>Suffolk Gold</h3><p class="price">A creamy semi-hard cheese with a rich golden colour. Perfect with oatcakes or an apple.</p></article>
 <article class="card rv"><div class="ph">{img(S+'2023/05/image2.jpeg','Suffolk farmhouse cheese on a board')}</div><h3>Suffolk Brie</h3><p class="price">Rich and full-flavoured, a white velvety rind around a golden centre.</p></article>
