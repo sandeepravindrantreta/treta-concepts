@@ -109,7 +109,7 @@ def bluetree():
 # ---------------------------------------------------------------- Otway Blueberries
 O = "https://www.otwayblueberries.com.au/resources/"
 OT_CSS = """
-.hero-full h1{max-width:12ch}
+.hero-full h1{max-width:12ch}.hero-full .bg picture{display:block;height:100%}
 .season{background:var(--sun);color:#14213f}.season .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding-top:20px;padding-bottom:20px;font-weight:600;font-size:17px}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line2)}
 .calc>div{padding:44px}.calc .in{background:var(--card)}.calc .out{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center}
@@ -135,7 +135,7 @@ def otway():
     know = [("Just turn up","No booking needed. Follow the yellow signs."),("Bring your own containers","It keeps plastic waste down."),("Cash or card","Cash, eftpos, Visa and Mastercard."),("Eat them straight away","Nothing is sprayed on the fruit."),
             ("Just passing through?","Ask about the traveller package: a $20 container to pick into and take for the drive."),("Coming by bus?","Groups are welcome. Please book at least two weeks ahead.")]
     body = f"""
-<section class="hero hero-full on-dark"><div class="bg">{img(O+'pick%20your%20own.jpg','People picking blueberries between long rows of bushes under bird netting',True)}</div><div class="wrap">
+<section class="hero hero-full on-dark"><div class="bg"><picture><source media="(max-width:860px)" srcset="{O}FB_IMG_1552011572330.jpg">{img(O+'pick%20your%20own.jpg','Long rows of blueberry bushes under bird netting at the farm',True)}</picture></div><div class="wrap">
 <h1>Pick your own blueberries in the Otways.</h1>
 <p class="lead">Seven hectares of pesticide free berries at Gellibrand, less than 30 minutes from the Otway Fly.</p>
 <div class="cta"><a class="btn" href="#price">See what it costs</a><a class="btn line" href="#visit">Get directions</a></div>
@@ -180,7 +180,7 @@ def otway():
 # ---------------------------------------------------------------- Sunny Creek Organic
 Q = "https://images.squarespace-cdn.com/content/v1/5490266ce4b06ab6fc163746/"
 SC_CSS = """
-.hero-split{background:#fff}.hero-split figure{background:#fff}.hero-split figure img{object-fit:contain}
+.hero-split{background:#fff}.hero-split figure{background:#fff}.hero-split figure img{object-fit:contain}.hero-split picture{display:block;height:100%}
 .today{display:grid;grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--accent);background:var(--card)}
 .today>div{padding:30px 28px;border-right:1px solid var(--line)}.today>div:last-child{border-right:0}
 .today h2{font-size:27px;line-height:1.15}.today h3{font-size:18px;margin-bottom:12px}.today ul{list-style:none;margin:0;padding:0}.today li{padding:6px 0}
@@ -205,7 +205,7 @@ def sunnycreek():
 <div class="rv"><h1>Over a hundred kinds of berry. Come and pick.</h1>
 <p class="lead">A certified organic berry farm in the Strzelecki Ranges, an hour and a half from Melbourne.</p>
 <div class="cta"><a class="btn" href="#today">What&rsquo;s ripe today</a><a class="btn line" href="#prices">Entry and prices</a></div></div>
-<figure class="rv" style="--hero-ar:4/3">{img(Q+'1449489149385-61BOOWOH3D7T7AKQEWQ5/wbg_cocktail05.jpg?format=1500w','Raspberries, blackberries, currants, gooseberries and strawberries piled together',True)}</figure></div></section>
+<figure class="rv" style="--hero-ar:4/3"><picture><source media="(max-width:860px)" srcset="{Q}1449489149385-61BOOWOH3D7T7AKQEWQ5/wbg_cocktail05.jpg?format=750w">{img(Q+'1449489149385-61BOOWOH3D7T7AKQEWQ5/wbg_cocktail05.jpg?format=1000w','Raspberries, blackberries, currants, gooseberries and strawberries piled together',True)}</picture></figure></div></section>
 
 <section class="s alt tight" id="today"><div class="wrap"><div class="today rv">
 <div><h2>At the farm</h2><p class="mute" style="margin-top:10px">Updated Wednesday 23 December. Open every day except Christmas Day and New Year&rsquo;s Day.</p></div>
@@ -224,17 +224,17 @@ def sunnycreek():
 <div class="rv"><h2>A day at the farm.</h2>
 <ul class="prices"><li><span>Adult</span><b>$12</b></li><li><span>Child, 2 to 12 years</span><b>$8</b></li><li><span>Family, 2 adults and 2 children</span><b>$35</b></li><li><span>Berries you pick</span><b>$21 a kilo</b></li></ul>
 <p style="margin-top:26px">Wear sturdy shoes: no bare feet or thongs in the berry patch. Bring containers and a picnic. Eftpos is available.</p></div>
-<figure class="rv" style="--story-ar:4/3">{img(Q+'1449662186458-D1H3R6T2X31V8DKH9VFG/DSC_0293.JPG?format=1500w','Picking berries along a tall row under netting')}</figure>
+<figure class="rv" style="--story-ar:4/3">{img(Q+'1449662186458-D1H3R6T2X31V8DKH9VFG/DSC_0293.JPG?format=1000w','Picking berries along a tall row under netting')}</figure>
 </div></section>
 
 <section class="s" id="shop"><div class="wrap story">
-<figure class="rv" style="--story-ar:1/1">{img(Q+'1449661898180-1G8PMUHMWZUI12A0ZGK0/DSC_2926.jpg?format=1500w','Sunny Creek Organic raspberry jam spread on toast')}</figure>
+<figure class="rv" style="--story-ar:1/1">{img(Q+'1449661898180-1G8PMUHMWZUI12A0ZGK0/DSC_2926.jpg?format=1000w','Sunny Creek Organic raspberry jam spread on toast')}</figure>
 <div class="rv"><h2>Jam, cordial and frozen berries, all year.</h2><p class="lead">Made the old fashioned way in our own kitchen, with fruit and sugar and nothing artificial.</p><p>Raspberry, marionberry, loganberry, gooseberry, quince jelly, red currant jelly and more. From April to November, call first so someone is there to meet you.</p></div>
 </div></section>
 
 <section class="s dark" id="family"><div class="wrap story">
 <div class="rv"><h2>Phil and Cathie&rsquo;s farm since 1980.</h2><p class="lead">What began as a small hobby farm is now 10 hectares of orchards and native forest, certified organic since 1988.</p><p class="mute">Phil Rowe and Cathie Taylor grow around 40 kinds of raspberry alone, in red, black, gold, pink and purple. The family still comes home every year for berry season.</p></div>
-<figure class="rv" style="--story-ar:3/2">{img(Q+'1449658891586-ZORGO0YNF21UMKMCRUBD/DSC_0032.JPG?format=1500w','Working among the berry rows in a straw hat')}</figure>
+<figure class="rv" style="--story-ar:3/2">{img(Q+'1449658891586-ZORGO0YNF21UMKMCRUBD/DSC_0032.JPG?format=1000w','Working among the berry rows in a straw hat')}</figure>
 </div></section>
 
 <section class="s" id="visit"><div class="wrap"><div class="head"><div><h2>Find us.</h2></div></div>
