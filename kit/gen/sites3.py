@@ -12,6 +12,7 @@ BT_CSS = """
 .board .now{background:var(--dark);color:#fff}.board .now h2{color:#fff;font-size:30px;line-height:1.15}.board .now p{color:var(--dark-mute);margin-top:10px}
 .board h3{font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 .board .now h3{color:var(--honey)}
+.card[data-cat=honey] .ph img,.card[data-cat=honey]:hover .ph img{transform:scale(1.22);transform-origin:52% 92%}
 .shopwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start}
 .card .add{margin-top:12px;min-height:44px;width:100%;padding:0 14px;border-radius:4px;border:1px solid var(--line2);background:transparent;font:600 14.5px var(--body);color:var(--ink);cursor:pointer}
 .card .add:hover{border-color:var(--ink)}.card .add[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
@@ -60,7 +61,7 @@ def bluetree():
 </div></section>
 
 <section class="s tight" id="open"><div class="wrap"><div class="board rv">
-<div class="now"><h3>Open now?</h3><h2>The cafe re-opens on 2 January.</h2><p>Closed over Christmas. This note is the one thing to change each week.</p></div>
+<div class="now"><h3>Open now?</h3><h2>The cafe re-opens on 2 January.</h2><p>Closed over Christmas, then back to usual weekend hours.</p></div>
 <div><h3>Usual hours</h3><p><b>Saturday and Sunday</b><br>10am to 3.30pm</p><p class="mute" style="margin-top:8px">Cafe and farm store</p></div>
 <div><h3>Before you drive</h3><p>Call Sharon on <a href="#visit">0418&nbsp;502&nbsp;396</a> or Rob on <a href="#visit">0437&nbsp;501&nbsp;133</a>.</p></div>
 </div></div></section>
